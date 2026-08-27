@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chestny Znak KIZ & Label Extractor</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="glass-app">
+        <!-- HEADER -->
+        <header class="app-header">
+            <div class="logo-area">
+                <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                    <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                    <line x1="12" y1="22.08" x2="12" y2="12"></line>
+                </svg>
+                <div class="logo-text">
+                    <h1>ЧЕСТНЫЙ ЗНАК</h1>
+                    <span class="subtitle">KIZ & Label OCR Extractor</span>
+                </div>
+            </div>
+            <div class="header-status">
+                <div class="status-badge online" id="server-status">
+                    <span class="dot"></span>
+                    <span class="text">Сервер онлайн</span>
+                </div>
+                <div class="status-badge warning" id="tesseract-status">
+                    <span class="dot"></span>
+                    <span class="text">Tesseract: Проверка...</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- MAIN LAYOUT -->
+        <main class="app-layout">
+            <!-- SIDE PANEL / CONFIGURATION -->
+            <section class="control-panel glass-card">
+                <div class="panel-section">
+                    <h2>
+                        <svg viewBox="0 0 24 24" class="sec-icon"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+                        Путь к фотографиям
+                    </h2>
+                    <div class="input-group">
+                        <input type="text" id="folder-path" placeholder="Например: D:\images\labels" autocomplete="off">
+                        <button id="btn-scan" class="btn btn-primary">
+                            <span>Сканировать</span>
+                            <svg viewBox="0 0 24 24" class="btn-icon"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="panel-section">
+                    <h2>
+                        <svg viewBox="0 0 24 24" class="sec-icon"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.5 1z"></path></svg>
+                        Настройки OCR / ИИ
+                    </h2>
+
+                    <div class="toggle-group">
+                        <label class="toggle-label">Метод распознавания:</label>
+                        <div class="segmented-control">
+                            <input type="radio" id="engine-minicpm" name="ocr-engine" value="minicpm" checked>
+                            <label for="engine-minicpm">MiniCPM-V (ИИ, оффлайн)</label>
+
+                            <input type="radio" id="engine-easyocr" name="ocr-engine" value="easyocr">
+                            <label for="engine-easyocr">EasyOCR (Нейросеть)</label>
+
+                            <input type="radio" id="engine-paddle" name="ocr-engine" value="paddle">
+                            <label for="engine-paddle">PaddleOCR ONNX</label>
+
+                            <input type="radio" id="engine-tesseract" name="ocr-engine" value="tesseract">
+                            <label for="engine-tesseract">Tesseract (Классика)</label>
+
+                            <input type="radio" id="engine-gemini" name="ocr-engine" value="gemini">
+                            <label for="engine-gemini">Gemini API (ИИ)</label>
+                        </div>
+                    </div>
+
+                    <!-- TESSERACT CONFIG -->
+                    <div id="tesseract-config" class="config-subset active">
+                        <div class="config-field">
+                            <label for="tess-path">Путь к tesseract.exe (если не найден автоматически)</label>
+                            <input type="text" id="tess-path" placeholder="Будет найден или скачан автоматически">
+                        </div>
+                        <div class="bootstrap-wrapper">
+                            <button id="btn-bootstrap-tesseract" class="btn btn-secondary btn-sm">
+                                <span>Настроить Tesseract локально</span>
+                            </button>
+                            <span class="help-text">Скачивает Tesseract OCR и русские модели в папку программы.</span>
+                        </div>
+                    </div>
+
+                    <!-- GEMINI CONFIG -->
+                    <div id="gemini-config" class="config-subset">
+                        <div class="config-field">
+                            <label for="gemini-key">Ключ Google Gemini API</label>
+                            <div class="password-input">
+                                <input type="password" id="gemini-key" placeholder="AIzaSy...">
+                                <button id="btn-toggle-key" class="btn-icon-only">
+                                    <svg viewBox="0 0 24 24" class="eye-icon"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                                </button>
+                            </div>
+                            <span class="help-text">Требуется для работы ИИ. Запросы отправляются на gemini-1.5-flash.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel-section footer-links">
+                    <p>Портативная система распознавания. Все данные и файлы окружения сохраняются в папке программы.</p>
+                </div>
+            </section>
+
+            <!-- MAIN DATA AREA -->
+            <section class="data-panel">
+                <!-- SCAN STATUS & BATCH ACTIONS -->
+                <div class="dashboard-controls glass-card">
+                    <div class="progress-container" id="scan-progress-container" style="display: none;">
+                        <div class="progress-info">
+                            <span class="progress-status" id="progress-text">Обработка: 0 / 0</span>
+                            <span class="progress-percentage" id="progress-percent">0%</span>
+                        </div>
+                        <div class="progress-bar-bg">
+                            <div class="progress-bar-fill" id="progress-fill" style="width: 0%;"></div>
+                        </div>
+                    </div>
+                    <div class="action-buttons">
+                        <button id="btn-pause" class="btn btn-warning" style="display: none;">
+                            <span>Приостановить</span>
+                            <svg viewBox="0 0 24 24" class="btn-icon"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>
+                        </button>
+                        <button id="btn-clear" class="btn btn-danger">
+                            <span>Очистить таблицу</span>
+                            <svg viewBox="0 0 24 24" class="btn-icon"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+                        </button>
+                        <button id="btn-export" class="btn btn-success" disabled>
+                            <span>Выгрузить в Excel</span>
+                            <svg viewBox="0 0 24 24" class="btn-icon"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- RESULTS TABLE -->
+                <div class="table-container glass-card">
+                    <table id="results-table">
+                        <thead>
+                            <tr>
+                                <th width="40">№</th>
+                                <th width="70">Фото</th>
+                                <th width="150">Имя файла</th>
+                                <th width="150">Наименование</th>
+                                <th width="150">Артикул</th>
+                                <th width="70">Размер</th>
+                                <th width="100">Цвет</th>
+                                <th width="120">GTIN (14 цифр)</th>
+                                <th>КИЗ (Data Matrix)</th>
+                                <th width="100">Статус</th>
+                                <th width="80">Действие</th>
+                            </tr>
+                        </thead>
+                        <tbody id="table-body">
+                            <tr class="empty-row">
+                                <td colspan="10">Таблица пуста. Укажите папку и нажмите кнопку сканирования.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- NOTIFICATION SYSTEM -->
+    <div id="toast-container"></div>
+
+    <!-- LIGHTBOX / IMAGE MODAL -->
+    <div id="image-modal" class="modal">
+        <span class="close-modal">&times;</span>
+        <img class="modal-content" id="img-modal-target">
+        <div id="modal-caption"></div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+# Python caches
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.pyd
+
+# Virtual environments and Portable Python runtime
+runtime/
+venv/
+.venv/
+env/
+.env/
+
+# IDE and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.swp
+
+# Application specific heavy files and user data
+фото*/
+все кизы/
+export/
+config.json
+.env
+.env.*
+!.env.example
+
+# Models and Tesseract data (Optional: remove from here if you want to push models to Git LFS)
+models/
+tessdata/
+
+# Logs
+logs/
+*.log
+
+# Scratch/temp
+scratch/
+test_gemini_400.py
+
+# Generated reports and local samples
+*.xlsx
+*.xls
+*.csv
+samples/private/

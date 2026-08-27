@@ -1,0 +1,12 @@
+fastapi>=0.115,<1
+huggingface-hub>=0.30,<2
+numpy>=2,<3
+onnxruntime>=1.21,<2
+openpyxl>=3.1,<4
+opencv-python>=4.11,<5
+pillow>=11,<13
+pydantic>=2.10,<3
+pytest>=8,<10
+requests>=2.32,<3
+uvicorn[standard]>=0.34,<1
+zxing-cpp>=2.3,<3
