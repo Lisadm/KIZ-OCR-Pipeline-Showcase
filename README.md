@@ -40,6 +40,20 @@ flowchart LR
 | `server.py` | Local FastAPI application and Excel export |
 | `static/` | Lightweight operator interface |
 
+## Five-second offline demo
+
+```sh
+python -m pip install "openpyxl>=3.1,<4"
+python -m chest.demo sample.xlsx
+```
+
+Open the workbook to see three synthetic rows: one simulated OCR article differs
+from the other two, GTIN consensus corrects it, and the original value remains
+visible for comparison. The second sheet summarizes the corrected rows.
+The demo starts from simulated OCR and barcode-reader outputs: it does not run
+the image models, access the network, or need credentials. It will not overwrite
+an existing workbook. The full image pipeline setup is below.
+
 ## Local setup
 
 Python 3.11 or newer is recommended.
