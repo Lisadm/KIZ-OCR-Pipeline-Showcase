@@ -4,6 +4,14 @@ Public, sanitized showcase of a production-oriented computer-vision pipeline for
 
 The repository contains no customer photographs, real marking codes, exports, credentials, or private production history. All examples and tests use synthetic values.
 
+## Browser demo
+
+[Open KIZ Vision Extractor on GitHub Pages](https://lisadm.github.io/KIZ-OCR-Pipeline-Showcase/).
+
+Select labels and compare their OCR articles by GTIN. The result shows corrections and rows that need review. Download the Excel report to see both the original and checked articles.
+
+The demo uses prepared DataMatrix text and simulated OCR. The browser extracts fields from that text, checks the selected rows, and creates the workbook locally. It uses a strict majority rule. See the [offline demo](#offline-demo) to run the Python decoder on the synthetic images.
+
 ## Why this project is interesting
 
 - **Local-first OCR:** PaddleOCR models run through ONNX Runtime on CPU or CUDA.
@@ -86,6 +94,7 @@ The model downloader uses the Apache-2.0-licensed [`monkt/paddleocr-onnx`](https
 ```powershell
 python -m pytest
 python -m compileall chest server.py download_models.py
+node --test tests/browser_demo.test.mjs
 ```
 
 The focused test suite covers synthetic GS1 parsing, label-field extraction, and GTIN consensus. Performance and fallback-rate figures are intentionally omitted until measured on a reproducible public dataset.

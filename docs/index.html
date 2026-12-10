@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="KIZ Vision Extractor. Проверьте согласование артикулов по GTIN и выгрузите Excel на синтетических этикетках.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+  <title>KIZ Vision Extractor — демо</title>
+  <link rel="icon" href="./assets/label-1.png" type="image/png">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div>
+      <h1>KIZ Vision Extractor</h1>
+      <p>Проверьте, как совпадающий GTIN помогает исправить ошибку OCR. Результат можно выгрузить в Excel.</p>
+    </div>
+    <a class="source-link" href="https://github.com/Lisadm/KIZ-OCR-Pipeline-Showcase" target="_blank" rel="noreferrer">Код на GitHub <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <main class="workspace">
+    <section class="panel samples" aria-labelledby="samples-title">
+      <div class="panel-header">
+        <h2 id="samples-title">Учебные этикетки</h2>
+        <p>Выберите, какие этикетки попадут в отчёт.</p>
+      </div>
+      <div id="sample-list"></div>
+      <p class="note">GTIN и серийные номера вымышлены.</p>
+    </section>
+
+    <section class="panel input-panel" aria-labelledby="input-title">
+      <div class="panel-header">
+        <h2 id="input-title">Данные этикетки</h2>
+        <p>DataMatrix расшифрован заранее. Текст OCR имитирован.</p>
+      </div>
+      <div class="input-body">
+        <figure class="label-preview">
+          <img id="matrix" src="./assets/label-1.png" width="160" height="160" alt="Вымышленный код DataMatrix на этикетке 01">
+          <figcaption id="label-title">Этикетка 01</figcaption>
+        </figure>
+        <dl class="input-fields">
+          <div><dt>Текст OCR</dt><dd id="ocr-text"></dd></div>
+          <div><dt>Текст из DataMatrix</dt><dd><code id="payload"></code></dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="panel output-panel" aria-labelledby="output-title">
+      <div class="panel-header">
+        <h2 id="output-title">Результат сверки</h2>
+        <p>Артикул меняется, если его подтверждает больше половины выбранных этикеток с тем же GTIN.</p>
+      </div>
+      <div class="output-body">
+        <div class="actions">
+          <button type="button" class="button primary" id="reconcile" disabled>Сверить по GTIN</button>
+          <button type="button" class="button secondary" id="download" disabled>Скачать Excel</button>
+        </div>
+        <p id="status" role="status" class="status"></p>
+        <ul id="results" class="results" aria-label="Строки отчёта"></ul>
+      </div>
+    </section>
+  </main>
+  <noscript><p class="note">Для сверки и выгрузки включите JavaScript в браузере.</p></noscript>
+</body>
+</html>
