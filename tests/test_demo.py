@@ -2,13 +2,20 @@ import subprocess
 import sys
 from pathlib import Path
 
+import pytest
 from openpyxl import load_workbook
 
 
-def test_offline_demo_exports_auditable_gtin_correction(tmp_path):
+@pytest.mark.parametrize("scan_barcodes", [False, True])
+def test_offline_demo_exports_auditable_gtin_correction(tmp_path, scan_barcodes):
     output = tmp_path / "sample.xlsx"
+    repo = Path(__file__).resolve().parents[1]
     run = [sys.executable, "-m", "chest.demo", str(output)]
-    subprocess.run(run, cwd=Path(__file__).resolve().parents[1], check=True)
+    if scan_barcodes:
+        pytest.importorskip("cv2")
+        pytest.importorskip("zxingcpp")
+        run.append("--scan-barcodes")
+    subprocess.run(run, cwd=repo, check=True)
 
     workbook = load_workbook(output, read_only=True)
     try:
@@ -22,6 +29,6 @@ def test_offline_demo_exports_auditable_gtin_correction(tmp_path):
         workbook.close()
 
     original = output.read_bytes()
-    rerun = subprocess.run(run, capture_output=True, text=True)
+    rerun = subprocess.run(run, cwd=repo, capture_output=True, text=True)
     assert rerun.returncode != 0
     assert output.read_bytes() == original

@@ -40,7 +40,7 @@ flowchart LR
 | `server.py` | Local FastAPI application and Excel export |
 | `static/` | Lightweight operator interface |
 
-## Five-second offline demo
+## Offline demo
 
 ```sh
 python -m pip install "openpyxl>=3.1,<4"
@@ -50,9 +50,18 @@ python -m chest.demo sample.xlsx
 Open the workbook to see three synthetic rows: one simulated OCR article differs
 from the other two, GTIN consensus corrects it, and the original value remains
 visible for comparison. The second sheet summarizes the corrected rows.
-The demo starts from simulated OCR and barcode-reader outputs: it does not run
-the image models, access the network, or need credentials. It will not overwrite
-an existing workbook. The full image pipeline setup is below.
+The quick demo uses simulated OCR text and barcode data. To exercise the image
+decoder, install the decoder dependencies and run the same demo with the scan flag.
+
+```sh
+python -m pip install "opencv-python>=4.11,<5" "zxing-cpp>=2.3,<3"
+python -m chest.demo --scan-barcodes scanned-sample.xlsx
+```
+
+In scan mode the demo renders three temporary DataMatrix images with synthetic
+text, reads them through the image decoder, then exports the workbook.
+Both modes use simulated OCR text, run offline after setup, and require a new
+output file. The full image pipeline setup is below.
 
 ## Local setup
 
