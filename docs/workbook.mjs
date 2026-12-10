@@ -92,6 +92,7 @@ export function buildWorkbook(rows) {
       <Relationship Id="rId1" Type="${relationshipNamespace}/officeDocument" Target="xl/workbook.xml"/>
     </Relationships>`],
     ['xl/workbook.xml', `<workbook xmlns="${spreadsheetNamespace}" xmlns:r="${relationshipNamespace}">
+      <bookViews><workbookView/></bookViews>
       <sheets><sheet name="Сверка" sheetId="1" r:id="rId1"/></sheets>
     </workbook>`],
     ['xl/_rels/workbook.xml.rels', `<Relationships xmlns="${packageNamespace}/relationships">
